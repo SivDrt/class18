@@ -1,0 +1,45 @@
+<html>
+<head>
+
+</head>
+<body>
+
+    <h2> Registration form </h2>
+    <form id="userForm">
+        <input type="text" id="firstName" placeholder="First Name">
+        <input type="text" id="lastName" placeholder="Last Name">
+        <button type="submit">Send</button>
+    </form>
+
+    <div id="result" style="margin-top: 20px; font-weight: bold; color: turquoise;"></div>
+
+    <script>
+        const userForm = document.getElementById('userForm');
+        const resultDiv = document.getElementById('result');
+
+        userForm.addEventListener('submit', async function sendData(event) {
+            event.preventDefault(); 
+
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ firstName, lastName })
+                });
+
+                const data = await response.json();
+                resultDiv.innerHTML = `${data.message} <br> <small>Sent time: ${data.time}</small>`;
+                
+            } catch (error) {
+                resultDiv.innerText = "Server connection error";
+                console.error("Error:", error);
+            }
+        });
+    </script>
+</body>
+</html>
